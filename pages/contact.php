@@ -63,7 +63,7 @@ require_once ROOT_PATH . '/includes/head.php';
                         </span>
                         <span aria-hidden="true" class="text-outline">•</span>
                         <span class="font-label text-label-sm text-primary-hover font-semibold sm:font-semibold">
-                            Muhammad Rizky Pratama
+                            Rahmat Ridha Amrullah
                         </span>
                     </div>
                     <div class="flex flex-col gap-1">
