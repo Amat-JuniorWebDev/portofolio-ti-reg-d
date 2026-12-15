@@ -19,7 +19,7 @@
                 "Koordinasi cepat seputar informasi perkuliahan, administrasi kelas, dan agenda angkatan.",
             contact_btn_copy: "Salin",
             contact_btn_copied: "Tersalin",
-            contact_btn_wa: "Chat WhatsApp ↗",
+            contact_btn_wa: "Chat WhatsApp",
             contact_card2_tag: "Layanan Akademik",
             contact_card2_title: "Perizinan & Koordinasi Dosen",
             contact_card2_desc:
@@ -58,7 +58,7 @@
                 "Quick coordination for lecture information, class administration, and cohort agendas.",
             contact_btn_copy: "Copy",
             contact_btn_copied: "Copied",
-            contact_btn_wa: "WhatsApp Chat ↗",
+            contact_btn_wa: "WhatsApp Chat",
             contact_card2_tag: "Academic Services",
             contact_card2_title: "Leave Permits & Lecturer Coordination",
             contact_card2_desc:

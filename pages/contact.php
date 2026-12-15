@@ -71,7 +71,7 @@ require_once ROOT_PATH . '/includes/head.php';
                             +62 821-5231-6910
                         </span>
                         <p data-i18n="contact_card1_desc" class="font-body text-body-md-mobile text-on-surface-variant">
-                            Rahmat Ridha Amrullah
+                            Koordinasi cepat seputar informasi perkuliahan, administrasi kelas, dan agenda angkatan.
                         </p>
                     </div>
                 </div>
