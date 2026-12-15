@@ -4,7 +4,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/config/config.php';
 require_once ROOT_PATH . '/config/security.php';
 
-$activePage = 'contact';
+$activePage = 'kontak';
 $pageTitle = 'Kontak — TI 1D Reg BJM';
 $pageDescription = 'Saluran resmi koordinasi kelas, akademik, dan kolaborasi bersama pengurus TI 1D Reg BJM.';
 $pageCss = 'contact.css';
@@ -68,10 +68,10 @@ require_once ROOT_PATH . '/includes/head.php';
                     </div>
                     <div class="flex flex-col gap-1">
                         <span id="ketua-phone-text" class="font-display text-[22px] sm:text-[28px] leading-tight text-on-surface font-bold tabular-nums tracking-tight">
-                            +62 812-5408-2026
+                            +62 821-5231-6910
                         </span>
                         <p data-i18n="contact_card1_desc" class="font-body text-body-md-mobile text-on-surface-variant">
-                            Koordinasi cepat seputar informasi perkuliahan, administrasi kelas, dan agenda angkatan.
+                            Ketua Kelas
                         </p>
                     </div>
                 </div>
@@ -80,7 +80,7 @@ require_once ROOT_PATH . '/includes/head.php';
                     <button type="button" id="copy-phone-btn" onclick="copyClassPhone()" data-i18n="contact_btn_copy" class="contact-btn-press inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-surface border border-outline text-on-surface font-label text-label-sm font-semibold sm:font-semibold hover:border-primary hover:text-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         Salin
                     </button>
-                    <a href="<?= e(safe_external_url('https://wa.me/6281254082026')) ?>" target="_blank" rel="noopener noreferrer" data-i18n="contact_btn_wa" class="contact-btn-press inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-primary-hover hover:bg-primary text-surface font-label text-label-sm font-bold sm:font-bold transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap">
+                    <a href="<?= e(safe_external_url('https://wa.me/6282152316910')) ?>" target="_blank" rel="noopener noreferrer" data-i18n="contact_btn_wa" class="contact-btn-press inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-primary-hover hover:bg-primary text-surface font-label text-label-sm font-bold sm:font-bold transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap">
                         Chat WhatsApp ↗
                     </a>
                 </div>

@@ -43,7 +43,7 @@ $activePage = $activePage ?? '';
                         <li><a href="<?= e(page_url('pages/jadwal.php')) ?>" class="font-body text-body-md-mobile text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Jadwal</a></li>
                         <li><a href="<?= e(page_url('pages/album.php')) ?>" class="font-body text-body-md-mobile text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Album</a></li>
                         <li><a href="<?= e(page_url('pages/portal.php')) ?>" class="font-body text-body-md-mobile text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Portal</a></li>
-                        <li><a href="<?= e(page_url('pages/kontak.php')) ?>" class="font-body text-body-md-mobile text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Kontak</a></li>
+                        <li><a href="<?= e(page_url('pages/contact.php')) ?>" class="font-body text-body-md-mobile text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Kontak</a></li>
                     </ul>
                 </div>
 

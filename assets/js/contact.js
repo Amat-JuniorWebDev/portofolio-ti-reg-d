@@ -100,7 +100,7 @@
     window.copyClassPhone = function () {
         var phoneEl = document.getElementById("ketua-phone-text");
         var btn = document.getElementById("copy-phone-btn");
-        var phone = phoneEl ? phoneEl.textContent.trim() : "+62 812-5408-2026";
+        var phone = phoneEl ? phoneEl.textContent.trim() : "+62 821-5231-6910";
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(phone).catch(function () {
