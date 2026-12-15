@@ -1,0 +1,278 @@
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.arch-grid-bg {
+    background-color: #FFFFFF;
+    background-image:
+        linear-gradient(to right, rgba(21, 139, 245, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(21, 139, 245, 0.18) 1px, transparent 1px);
+    background-size: 64px 64px;
+}
+
+.showcase-band-gradient {
+    background: linear-gradient(155deg, #158BF5 0%, #2CC8F8 48%, #EEF621 100%);
+}
+
+.navbar-liquid-glass {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 12px 32px rgba(22, 26, 30, 0.10),
+        0 2px 8px rgba(15, 122, 229, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(15, 122, 229, 0.12);
+}
+
+@keyframes floatTech {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+.floating-tech-icon {
+    position: absolute;
+    filter: blur(1.5px);
+    opacity: 0.34;
+    animation: floatTech 7s ease-in-out infinite;
+    will-change: transform;
+}
+
+html.dark body {
+    background-color: #0F172A;
+    color: #F8FAFC;
+}
+
+html.dark .floating-tech-icon {
+    opacity: 0.42;
+}
+
+html.dark .arch-grid-bg {
+    background-color: #0F172A;
+    background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+}
+
+html.dark .navbar-liquid-glass {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+html.dark .bg-background {
+    background-color: #0F172A !important;
+}
+
+html.dark .bg-surface {
+    background-color: #1E293B !important;
+}
+
+html.dark .bg-surface-variant {
+    background-color: #162033 !important;
+}
+
+html.dark .bg-primary-soft {
+    background-color: rgba(21, 139, 245, 0.22) !important;
+}
+
+html.dark .text-on-background,
+html.dark .text-on-surface {
+    color: #F8FAFC !important;
+}
+
+html.dark .text-on-surface-variant,
+html.dark .text-text-muted {
+    color: #CBD5E1 !important;
+}
+
+html.dark .text-primary-hover {
+    color: #60A5FA !important;
+}
+
+html.dark .border-outline-variant,
+html.dark .border-outline,
+html.dark .border-grid-line {
+    border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+/* Editorial Dark Blueprint Card (Struktur Pengurus) */
+.org-editorial-card {
+    background-color: #0b1220;
+    background-image:
+        radial-gradient(560px circle at 100% 0%, rgba(15, 122, 229, 0.22), transparent 60%),
+        radial-gradient(460px circle at 0% 100%, rgba(238, 246, 33, 0.08), transparent 58%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Smooth Editorial Photo Hover (Kebersamaan Kelas) */
+.gallery-photo-card img {
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-photo-card:hover img {
+    transform: scale(1.04);
+}
+
+/* =========================================================
+   PREMIUM EDITORIAL MOTION (SMOOTH) — PROFIL TI 1D REG BJM
+   ========================================================= */
+
+/* 1. Reading Progress Bar (Top Edge) */
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2.5px;
+    width: 0%;
+    z-index: 60;
+    background: linear-gradient(90deg, #0F7AE5 0%, #2CC8F8 65%, #EEF621 100%);
+    transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+/* 2. Track Flow Animation (Garis Hierarki Struktur Pengurus) */
+@keyframes anim-track-flow {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.9;
+    }
+    75% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(220%);
+        opacity: 0;
+    }
+}
+
+.anim-track-line {
+    position: relative;
+    overflow: hidden;
+}
+
+.anim-track-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 45%;
+    background: linear-gradient(to bottom, transparent, #EEF621, transparent);
+    animation: anim-track-flow 3.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+/* 3. Pulse Live Indicator */
+@keyframes anim-pulse-yellow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(238, 246, 33, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 9px rgba(238, 246, 33, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(238, 246, 33, 0);
+    }
+}
+
+.anim-pulse-yellow {
+    animation: anim-pulse-yellow 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* 4. Stack Lift + Light Sheen */
+.anim-stack-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 360ms ease;
+}
+
+.anim-stack-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.14) 50%,
+        transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.anim-stack-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -14px rgba(11, 18, 32, 0.18);
+}
+
+.anim-stack-card:hover::before {
+    transform: translateX(120%);
+}
+
+/* 5. Smooth Scroll Reveal (Keyframe-based, Anti-Skip di Safari) */
+@keyframes revealFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(24px);
+    will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+    animation: revealFadeUp 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .anim-track-line::after,
+    .anim-pulse-yellow {
+        animation: none;
+    }
+    .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .anim-stack-card:hover {
+        transform: none;
+    }
+}

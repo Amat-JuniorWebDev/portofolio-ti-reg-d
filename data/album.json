@@ -1,0 +1,34 @@
+{
+    "items": [
+        {
+            "id": "album-01",
+            "file": "album-1.jpg",
+            "alt": "Dokumentasi kelas TI 1D Reg BJM 1"
+        },
+        {
+            "id": "album-02",
+            "file": "album-2.jpg",
+            "alt": "Dokumentasi kelas TI 1D Reg BJM 2"
+        },
+        {
+            "id": "album-03",
+            "file": "album-3.jpg",
+            "alt": "Dokumentasi kelas TI 1D Reg BJM 3"
+        },
+        {
+            "id": "album-04",
+            "file": "album-4.jpg",
+            "alt": "Dokumentasi kelas TI 1D Reg BJM 4"
+        },
+        {
+            "id": "album-05",
+            "file": "album-5.jpg",
+            "alt": "Dokumentasi kelas TI 1D Reg BJM 5"
+        },
+        {
+            "id": "album-06",
+            "file": "album-6.jpg",
+            "alt": "Dokumentasi kelas TI 1D Reg BJM 6"
+        }
+    ]
+}

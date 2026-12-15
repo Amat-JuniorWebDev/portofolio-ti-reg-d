@@ -1,0 +1,35 @@
+# Sistem Operasi (macOS & Windows)
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & Kredensial Lokal
+.env
+.env.*
+!.env.example
+
+# Log Error & File Sementara / Backup
+*.log
+error_log
+php_errors.log
+*.bak
+*.backup
+*.old
+*.orig
+*.tmp
+
+# Dependensi (jaga-jaga jika suatu saat memakai Composer / Node)
+/vendor/
+/node_modules/
+npm-debug.log*

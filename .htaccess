@@ -1,0 +1,117 @@
+# ==============================================================================
+# TI 1D REG BJM — HIGH-SECURITY APACHE CONFIGURATION (.htaccess)
+# ==============================================================================
+
+# 1. NONAKTIFKAN DIRECTORY LISTING & SERVER SIGNATURE
+Options -Indexes
+ServerSignature Off
+DefaultLanguage id
+AddDefaultCharset UTF-8
+
+# 2. BLOKIR AKSES LANGSUNG KE FILE TERSEMBUNYI & EKSTENSI SENSITIF
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "(?i)\.(json|lock|log|sql|sqlite|db|bak|backup|old|orig|tmp|swp|ini|conf|env|sh|py|rb|md|yml|yaml|dist)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 3. PERLINDUNGAN LEVEL ROUTING, FOLDER INTERNAL, & WAF RINGAN
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Paksa HTTPS di produksi (melewati localhost, loopback, dan IP LAN privat)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+    RewriteCond %{SERVER_PORT} !^443$
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.[0-9]+\.[0-9]+\.[0-9]+|192\.168\.[0-9]+\.[0-9]+|10\.[0-9]+\.[0-9]+\.[0-9]+|172\.(1[6-9]|2[0-9]|3[0-1])\.[0-9]+\.[0-9]+|\[::1\])(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTP_HOST} !\.local(:[0-9]+)?$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Blokir akses URL langsung ke folder internal (hanya boleh di-include PHP)
+    RewriteRule ^(\.git|config|controller|includes|data)(/|$) - [F,L,NC]
+
+    # Blokir eksekusi skrip di dalam folder assets/ (anti-webshell upload)
+    RewriteRule ^assets/.*\.(php[0-9]?|phtml|phar|pl|py|jsp|asp|aspx|cgi|sh)$ - [F,L,NC]
+
+    # Izinkan hanya metode HTTP yang dibutuhkan (blokir TRACE, PUT, DELETE, dll.)
+    RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK|PUT|DELETE|CONNECT|PATCH) [NC]
+    RewriteRule .* - [F,L]
+
+    # Filter pola serangan umum di Query String (SQLi, XSS, LFI, Null-Byte)
+    RewriteCond %{QUERY_STRING} (\.\./|\.\.\\|%2e%2e|%00) [NC,OR]
+    RewriteCond %{QUERY_STRING} (<|%3c).*script.*(>|%3e) [NC,OR]
+    RewriteCond %{QUERY_STRING} (GLOBALS|REQUEST)\s*\[ [NC,OR]
+    RewriteCond %{QUERY_STRING} (base64_encode|base64_decode|eval\(|javascript:|vbscript:) [NC,OR]
+    RewriteCond %{QUERY_STRING} (union(\s|%20)+select|concat\(|information_schema|benchmark\(|sleep\() [NC,OR]
+    RewriteCond %{QUERY_STRING} (etc/passwd|boot\.ini|/proc/self) [NC]
+    RewriteRule .* - [F,L]
+
+    # Blokir scanner kerentanan otomatis yang umum digunakan untuk brute-scan
+    RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|acunetix|nessus|nmap|masscan|havij|dirbuster|gobuster) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# 4. SECURITY HEADERS TINGKAT TINGGI (TARGET SCORE A/A+)
+<IfModule mod_headers.c>
+    # Hapus informasi versi server & PHP (anti-fingerprinting)
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
+    Header always unset Server
+
+    # HSTS aktif otomatis saat diakses lewat HTTPS (aman untuk localhost)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" env=HTTPS
+
+    # Proteksi Clickjacking, MIME-Sniffing, & Referrer Leakage
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Permitted-Cross-Domain-Policies "none"
+
+    # Isolasi lintas origin (Cross-Origin Protection)
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+
+    # Batasi akses fitur perangkat keras browser yang tidak digunakan
+    Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), usb=(), interest-cohort=()"
+
+    # Content Security Policy (CSP) — Disesuaikan agar Tailwind CDN, Google Fonts,
+    # Material Symbols, dan skrip interaksi lokal berjalan normal tanpa terblokir
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://cdn.tailwindcss.com;"
+</IfModule>
+
+# 5. HARDENING KONFIGURASI PHP (KHUSUS MOD_PHP, AMAN DI PHP-FPM)
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag expose_php Off
+    php_flag session.cookie_httponly On
+    php_flag session.use_strict_mode On
+</IfModule>
+
+# 6. KOMPRESI & CACHE ASET STATIS (PERFORMA)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+</IfModule>

@@ -1,0 +1,320 @@
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.arch-grid-bg {
+    background-color: #F9FBFD;
+    background-image:
+        linear-gradient(to right, #DCE8F7 1px, transparent 1px),
+        linear-gradient(to bottom, #DCE8F7 1px, transparent 1px);
+    background-size: 64px 64px;
+}
+
+.navbar-liquid-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 12px 32px rgba(22, 26, 30, 0.10),
+        0 2px 8px rgba(16, 133, 245, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(16, 133, 245, 0.12);
+}
+
+.lightbox-scrim {
+    background: rgba(22, 26, 30, 0.90);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+@keyframes floatTech {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+.floating-tech-icon {
+    position: absolute;
+    filter: blur(1.5px);
+    opacity: 0.30;
+    animation: floatTech 7s ease-in-out infinite;
+    will-change: transform;
+}
+
+html.dark body {
+    background-color: #0F172A;
+    color: #F8FAFC;
+}
+
+html.dark .floating-tech-icon {
+    opacity: 0.40;
+}
+
+html.dark .arch-grid-bg {
+    background-color: #0F172A;
+    background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+}
+
+html.dark .navbar-liquid-glass {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+html.dark .bg-background {
+    background-color: #0F172A !important;
+}
+
+html.dark .bg-surface {
+    background-color: #1E293B !important;
+}
+
+html.dark .bg-surface-variant {
+    background-color: #162033 !important;
+}
+
+html.dark .bg-primary-soft {
+    background-color: rgba(16, 133, 245, 0.22) !important;
+}
+
+html.dark .text-on-background,
+html.dark .text-on-surface {
+    color: #F8FAFC !important;
+}
+
+html.dark .text-on-surface-variant,
+html.dark .text-text-muted {
+    color: #CBD5E1 !important;
+}
+
+html.dark .text-primary-hover {
+    color: #60A5FA !important;
+}
+
+html.dark .border-outline-variant,
+html.dark .border-outline,
+html.dark .border-grid-line {
+    border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+/* Sembunyikan scrollbar pada tab filter kategori di mobile */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* =========================================================
+   PREMIUM SMOOTH MOTION — ALBUM TI 1D REG BJM
+   ========================================================= */
+
+/* 1. Toggle (Tactile Switch pada Filter Kategori & Tombol Panah) */
+.album-filter-btn,
+.album-nav-btn {
+    transition:
+        background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 280ms ease,
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 280ms ease;
+}
+
+.album-filter-btn:active,
+.album-nav-btn:active {
+    transform: scale(0.95);
+}
+
+.album-filter-btn[aria-selected="true"] {
+    box-shadow: 0 6px 18px -6px rgba(27, 33, 41, 0.22);
+}
+
+/* 2. Stack (Layered Depth + Subtle Sheen pada 3 Kartu Coverflow) */
+.album-card-hero {
+    transition:
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 320ms ease;
+}
+
+.album-card-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 24%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 76%
+    );
+    transform: translateX(-125%);
+    transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.album-card-hero:hover {
+    transform: translateY(-4px) scale(1.012);
+    border-color: rgba(15, 122, 229, 0.45);
+    box-shadow: 0 28px 64px -16px rgba(15, 23, 42, 0.26);
+}
+
+.album-card-hero:hover::after {
+    transform: translateX(125%);
+}
+
+.album-card-flank {
+    transition:
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 360ms ease,
+        box-shadow 460ms ease;
+}
+
+.album-card-flank-prev {
+    transform: scale(0.95) rotate(-1.5deg);
+}
+
+.album-card-flank-next {
+    transform: scale(0.95) rotate(1.5deg);
+}
+
+.album-card-flank-prev:hover {
+    transform: translateX(-6px) scale(0.99) rotate(0deg);
+}
+
+.album-card-flank-next:hover {
+    transform: translateX(6px) scale(0.99) rotate(0deg);
+}
+
+/* 3. Swap (Directional Slide & Fade — Anti-Skip di Safari) */
+@keyframes albumSwapNext {
+    0% {
+        opacity: 0;
+        transform: translateX(26px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes albumSwapPrev {
+    0% {
+        opacity: 0;
+        transform: translateX(-26px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.album-swap-next {
+    animation: albumSwapNext 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+}
+
+.album-swap-prev {
+    animation: albumSwapPrev 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+}
+
+/* 4. Flip (Editorial Index Watermark/Counter & Lightbox Reveal) */
+@keyframes albumFlipTick {
+    0% {
+        opacity: 0;
+        transform: perspective(500px) rotateX(-38deg) translateY(8px);
+    }
+    100% {
+        opacity: 1;
+        transform: perspective(500px) rotateX(0deg) translateY(0);
+    }
+}
+
+@keyframes albumLightboxIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.94) translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.album-flip-tick {
+    animation: albumFlipTick 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+}
+
+.album-lightbox-in {
+    animation: albumLightboxIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .album-swap-next,
+    .album-swap-prev,
+    .album-flip-tick,
+    .album-lightbox-in {
+        animation: none;
+    }
+    .album-card-hero:hover,
+    .album-card-flank-prev,
+    .album-card-flank-next,
+    .album-card-flank-prev:hover,
+    .album-card-flank-next:hover,
+    .album-filter-btn:active,
+    .album-nav-btn:active {
+        transform: none;
+    }
+}
+
+/* =========================================================
+   OPENING REVEAL MOTION (MATCHING PROFIL — ANTI-SKIP SAFARI)
+   ========================================================= */
+@keyframes albumOpeningIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.99);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.album-opening-in {
+    animation: albumOpeningIn 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .album-opening-in {
+        animation: none;
+    }
+}

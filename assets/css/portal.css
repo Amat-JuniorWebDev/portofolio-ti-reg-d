@@ -1,0 +1,232 @@
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.arch-grid-bg {
+    background-color: #F9FBFD;
+    background-image:
+        linear-gradient(to right, #DCE8F7 1px, transparent 1px),
+        linear-gradient(to bottom, #DCE8F7 1px, transparent 1px);
+    background-size: 64px 64px;
+}
+
+.navbar-liquid-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 12px 32px rgba(22, 26, 30, 0.10),
+        0 2px 8px rgba(16, 133, 245, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(16, 133, 245, 0.12);
+}
+
+@keyframes floatTech {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+.floating-tech-icon {
+    position: absolute;
+    filter: blur(1.5px);
+    opacity: 0.30;
+    animation: floatTech 7s ease-in-out infinite;
+    will-change: transform;
+}
+
+html.dark body {
+    background-color: #0F172A;
+    color: #F8FAFC;
+}
+
+html.dark .floating-tech-icon {
+    opacity: 0.40;
+}
+
+html.dark .arch-grid-bg {
+    background-color: #0F172A;
+    background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+}
+
+html.dark .navbar-liquid-glass {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+html.dark .bg-background {
+    background-color: #0F172A !important;
+}
+
+html.dark .bg-surface {
+    background-color: #1E293B !important;
+}
+
+html.dark .bg-surface-variant {
+    background-color: #162033 !important;
+}
+
+html.dark .bg-surface-input {
+    background-color: #0F172A !important;
+}
+
+html.dark .bg-primary-soft {
+    background-color: rgba(16, 133, 245, 0.22) !important;
+}
+
+html.dark .text-on-background,
+html.dark .text-on-surface {
+    color: #F8FAFC !important;
+}
+
+html.dark .text-on-surface-variant,
+html.dark .text-text-muted {
+    color: #CBD5E1 !important;
+}
+
+html.dark .text-primary-hover {
+    color: #60A5FA !important;
+}
+
+html.dark .border-outline-variant,
+html.dark .border-outline,
+html.dark .border-grid-line {
+    border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+/* =========================================================
+   PREMIUM SMOOTH MOTION — PORTAL TI 1D REG BJM
+   ========================================================= */
+
+/* 1. Staggered Reveal Entrance (Anti-Skip di Safari) */
+@keyframes portalRevealIn {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.99);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.portal-reveal-active {
+    animation: portalRevealIn 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+}
+
+/* 2. Layered Card Lift + Subtle Diagonal Sheen */
+.portal-card-lift {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 280ms ease;
+}
+
+.portal-card-lift::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 22%,
+        rgba(15, 122, 229, 0.06) 50%,
+        transparent 78%
+    );
+    transform: translateX(-125%);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.portal-card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -18px rgba(15, 23, 42, 0.18);
+}
+
+.portal-card-lift:hover::before {
+    transform: translateX(125%);
+}
+
+.portal-card-lift:active {
+    transform: translateY(-1px) scale(0.988);
+}
+
+html.dark .portal-card-lift::before {
+    background: linear-gradient(
+        115deg,
+        transparent 22%,
+        rgba(255, 255, 255, 0.07) 50%,
+        transparent 78%
+    );
+}
+
+/* 3. Icon Box Soft Highlight & External Arrow Glide */
+.portal-icon-box {
+    transition:
+        transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 280ms ease,
+        border-color 280ms ease,
+        color 280ms ease;
+}
+
+.portal-card-lift:hover .portal-icon-box {
+    transform: scale(1.06);
+    background-color: #E8F3FE;
+    border-color: rgba(15, 122, 229, 0.38);
+    color: #0B64BF;
+}
+
+html.dark .portal-card-lift:hover .portal-icon-box {
+    background-color: rgba(16, 133, 245, 0.22);
+    border-color: rgba(96, 165, 250, 0.45);
+    color: #60A5FA;
+}
+
+.portal-arrow-glide {
+    display: inline-block;
+    transition:
+        transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 240ms ease;
+}
+
+.portal-card-lift:hover .portal-arrow-glide {
+    transform: translate(3px, -3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portal-reveal-active {
+        animation: none;
+    }
+    .portal-card-lift:hover,
+    .portal-card-lift:active,
+    .portal-card-lift:hover .portal-icon-box,
+    .portal-card-lift:hover .portal-arrow-glide {
+        transform: none;
+    }
+}
